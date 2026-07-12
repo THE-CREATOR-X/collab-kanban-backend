@@ -50,41 +50,41 @@ Ordering (for both lists and cards) uses a numeric `order` field, allowing fract
 
 Every socket connection is authenticated via JWT on the handshake, using the same verification logic as the REST `protect` middleware.
 
-| Event | Direction | Payload | Behavior |
-|---|---|---|---|
-| `board:join` | client → server | `boardId` | Verifies membership, joins the `board:{boardId}` room |
-| `board:leave` | client → server | `boardId` | Leaves the room |
-| `list:create` | client → server | `{ boardId, title }` | Creates a list, broadcasts `list:created` to the room |
-| `card:create` | client → server | `{ boardId, listId, title }` | Creates a card, broadcasts `card:created` to the room |
-| `card:move` | client → server | `{ boardId, cardId, newListId, newOrder }` | Moves a card, broadcasts `card:moved` to the room |
-| `card:delete` | client → server | `{ boardId, cardId }` | Deletes a card, broadcasts `card:deleted` to the room |
-| `presence:joined` / `presence:left` | server → room | `{ userId, name }` | Notifies the room when a user joins/leaves a board |
+| Event                               | Direction       | Payload                                    | Behavior                                              |
+| ----------------------------------- | --------------- | ------------------------------------------ | ----------------------------------------------------- |
+| `board:join`                        | client → server | `boardId`                                  | Verifies membership, joins the `board:{boardId}` room |
+| `board:leave`                       | client → server | `boardId`                                  | Leaves the room                                       |
+| `list:create`                       | client → server | `{ boardId, title }`                       | Creates a list, broadcasts `list:created` to the room |
+| `card:create`                       | client → server | `{ boardId, listId, title }`               | Creates a card, broadcasts `card:created` to the room |
+| `card:move`                         | client → server | `{ boardId, cardId, newListId, newOrder }` | Moves a card, broadcasts `card:moved` to the room     |
+| `card:delete`                       | client → server | `{ boardId, cardId }`                      | Deletes a card, broadcasts `card:deleted` to the room |
+| `presence:joined` / `presence:left` | server → room   | `{ userId, name }`                         | Notifies the room when a user joins/leaves a board    |
 
-The broadcast pattern is consistent across every mutation: the client emits *intent*, the server validates and writes to the database, then broadcasts the *result* — including back to the original sender. This keeps a single source of truth and avoids optimistic-update drift between clients.
+The broadcast pattern is consistent across every mutation: the client emits _intent_, the server validates and writes to the database, then broadcasts the _result_ — including back to the original sender. This keeps a single source of truth and avoids optimistic-update drift between clients.
 
 ## REST API
 
 Base URL: `/api`
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/auth/register` | Register a new user |
-| POST | `/auth/login` | Log in, returns JWT |
-| GET | `/auth/profile` | Get logged-in user's profile |
-| POST | `/boards` | Create a board |
-| GET | `/boards` | Get all boards the user is a member of |
-| GET | `/boards/:id` | Get a single board |
-| POST | `/boards/:id/members` | Add a member (owner only) |
-| DELETE | `/boards/:id` | Delete a board (owner only) |
-| POST | `/boards/:boardId/lists` | Create a list |
-| GET | `/boards/:boardId/lists` | Get all lists for a board |
-| PATCH | `/lists/:id` | Update a list |
-| DELETE | `/lists/:id` | Delete a list |
-| POST | `/boards/:boardId/lists/:listId/cards` | Create a card |
-| GET | `/cards/board/:boardId` | Get all cards for a board |
-| PATCH | `/cards/:id` | Update a card |
-| PATCH | `/cards/:id/move` | Move a card to a new list/position |
-| DELETE | `/cards/:id` | Delete a card |
+| Method | Endpoint                               | Description                            |
+| ------ | -------------------------------------- | -------------------------------------- |
+| POST   | `/auth/register`                       | Register a new user                    |
+| POST   | `/auth/login`                          | Log in, returns JWT                    |
+| GET    | `/auth/profile`                        | Get logged-in user's profile           |
+| POST   | `/boards`                              | Create a board                         |
+| GET    | `/boards`                              | Get all boards the user is a member of |
+| GET    | `/boards/:id`                          | Get a single board                     |
+| POST   | `/boards/:id/members`                  | Add a member (owner only)              |
+| DELETE | `/boards/:id`                          | Delete a board (owner only)            |
+| POST   | `/boards/:boardId/lists`               | Create a list                          |
+| GET    | `/boards/:boardId/lists`               | Get all lists for a board              |
+| PATCH  | `/lists/:id`                           | Update a list                          |
+| DELETE | `/lists/:id`                           | Delete a list                          |
+| POST   | `/boards/:boardId/lists/:listId/cards` | Create a card                          |
+| GET    | `/cards/board/:boardId`                | Get all cards for a board              |
+| PATCH  | `/cards/:id`                           | Update a card                          |
+| PATCH  | `/cards/:id/move`                      | Move a card to a new list/position     |
+| DELETE | `/cards/:id`                           | Delete a card                          |
 
 All routes except register/login require a `Authorization: Bearer <token>` header.
 
@@ -97,6 +97,7 @@ npm install
 ```
 
 Create a `.env` file:
+
 ```
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
@@ -111,5 +112,5 @@ Server runs on `http://localhost:5000` by default.
 
 ## Related repo
 
-- [Frontend (React + Socket.io client + drag-and-drop)](#) <!-- add link once created -->
+- [Frontend (React + Socket.io client + drag-and-drop)](https://github.com/THE-CREATOR-X/collab-kanban-frontend)
 -
